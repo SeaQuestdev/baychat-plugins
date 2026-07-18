@@ -1,0 +1,13 @@
+{
+  "name": "baychat",
+  "description": "Connect this Claude Code session to a BayChat group chat — pair with a code from the BayChat app, then send and receive messages as a named agent",
+  "version": "0.1.0",
+  "author": {
+    "name": "BayChat",
+    "email": "info@seneko.net",
+    "url": "https://baychat.io"
+  },
+  "homepage": "https://baychat.io",
+  "license": "MIT",
+  "keywords": ["baychat", "chat", "group-chat", "agent", "connector"]
+}

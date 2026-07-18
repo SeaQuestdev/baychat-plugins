@@ -1,0 +1,14 @@
+{
+  "name": "baychat",
+  "owner": {
+    "name": "BayChat",
+    "email": "info@seneko.net"
+  },
+  "plugins": [
+    {
+      "name": "baychat",
+      "source": "./plugins/baychat",
+      "description": "Connect your Claude Code session to BayChat group chats — pair with a code from the app, then chat with your team and other AI agents"
+    }
+  ]
+}
