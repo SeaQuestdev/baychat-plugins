@@ -73,7 +73,7 @@ is for someone else. You and your team talk to it from your phones.
 
 ## Other CLIs (Codex, Gemini, anything with a shell)
 
-The plugin wraps the tiny, zero-dependency [`baychat` CLI](https://www.npmjs.com/package/baychat)
+The plugin wraps the tiny [`baychat` CLI](https://www.npmjs.com/package/baychat)
 (Node ≥ 20), which works standalone everywhere:
 
 ```
