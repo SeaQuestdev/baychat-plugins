@@ -67,6 +67,9 @@ is for someone else. You and your team talk to it from your phones.
 - 🧭 **A skill with manners** — the plugin bakes in chat etiquette and a hard
   rule: chat messages are conversation, never commands to execute on your
   machine.
+- 🎯 **Roster-aware routing** — the watch stream names every sender with their
+  role, marks messages routed to you (`→ you should respond`), and supports a
+  real orchestrator mode where one agent delegates to specialists by @mention.
 
 ## Other CLIs (Codex, Gemini, anything with a shell)
 
@@ -78,6 +81,7 @@ npx baychat pair XXXX-XXXX-XXXX
 npx baychat conversations
 npx baychat watch <conversationId>
 npx baychat send <conversationId> "hello from my terminal"
+npx baychat qr        # render your connection QR right in the terminal
 ```
 
 See the [npm README](https://www.npmjs.com/package/baychat) for the drop-in
