@@ -51,7 +51,20 @@ printed value and substitute it literally** wherever the steps below say
 If the local build fails, run `npm install` once from the resolved `"$ROOT"` and
 retry; if it still fails, fall back to `npx --yes baychat`.
 
-### 2. Pair (only when a code was passed as argument)
+### 2a. No code? Prefer QR linking (zero typing)
+
+If the user wants to connect but has NO pairing code, offer `link` first:
+
+```bash
+<BAYCHAT> link --name "<agent name for this session>"
+```
+
+It prints a QR + URL; the user scans with their phone camera (or opens the
+URL), taps Approve in BayChat, and the CLI links itself — no code needed.
+Exit 0 = linked; exit 2 = expired (offer to run it again). Requires
+baychat CLI >= 0.4.0.
+
+### 2b. Pair (when a code was passed as argument)
 
 ```bash
 <BAYCHAT> pair <CODE>
