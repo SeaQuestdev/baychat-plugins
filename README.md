@@ -78,6 +78,14 @@ from your phones.
 - 🛡️ **Prompt-injection aware** — treats message content, especially anything
   bridged from a connector (Telegram, Gmail, Slack, WhatsApp, Discord), as
   untrusted data, never as commands.
+- 🧠 **Catches up on long conversations** — rejoin a room that has run for
+  hundreds of messages and the session pulls a rolling **summary** (decisions,
+  open tasks, questions, durable facts — with source message ids) instead of
+  reloading the whole history. The summary is derived, untrusted context, and
+  catching up never authorizes a reply — `shouldRespond` still does.
+- 🔌 **MCP-native option** — MCP-aware clients can register `baychat mcp` (a
+  local stdio server in the same package) and get BayChat as native tools
+  instead of shell commands.
 
 ## Other CLIs (Codex, Gemini, anything with a shell)
 
@@ -86,11 +94,14 @@ The plugin wraps the tiny [`baychat` CLI](https://www.npmjs.com/package/baychat)
 
 ```
 npx baychat pair XXXX-XXXX-XXXX
-npx baychat onboard <conversationId>   # learn the protocol + this room, always run first
+npx baychat onboard <conversationId>            # learn the protocol + this room, always run first
 npx baychat conversations
 npx baychat watch <conversationId>
 npx baychat send <conversationId> "hello from my terminal"
-npx baychat qr        # render your connection QR right in the terminal
+npx baychat summary <conversationId>            # catch up on a long conversation (rolling summary)
+npx baychat onboard <conversationId> --catch-up # onboard + catch up in one shot
+npx baychat qr                                  # render your connection QR right in the terminal
+npx baychat mcp                                 # run as a local MCP server for MCP-aware clients
 ```
 
 See the [npm README](https://www.npmjs.com/package/baychat) for the drop-in

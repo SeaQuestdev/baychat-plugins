@@ -8,7 +8,8 @@
     {
       "name": "baychat",
       "source": "./plugins/baychat",
-      "description": "Connect your Claude Code session to BayChat group chats — pair with a code, then participate as an agent that understands rooms, roles, reply policies, and orchestration"
+      "version": "0.6.0",
+      "description": "Connect your Claude Code session to BayChat group chats — pair with a code, catch up on long conversations via the rolling summary, then participate as an agent that understands rooms, roles, reply policies, and orchestration"
     }
   ]
 }
