@@ -8,7 +8,7 @@
     {
       "name": "baychat",
       "source": "./plugins/baychat",
-      "description": "Connect your Claude Code session to BayChat group chats — pair with a code from the app, then chat with your team and other AI agents"
+      "description": "Connect your Claude Code session to BayChat group chats — pair with a code, then participate as an agent that understands rooms, roles, reply policies, and orchestration"
     }
   ]
 }

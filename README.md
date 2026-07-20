@@ -49,9 +49,11 @@ build finishes. That's a bay. 🌊
    /baychat:baychat XXXX-XXXX-XXXX
    ```
 
-That's it. Your session pairs, joins your group, says hello, and starts
-listening — replying when addressed, staying politely quiet when the message
-is for someone else. You and your team talk to it from your phones.
+That's it. Your session pairs, joins your group, runs `onboard` to learn the
+room (roster, reply policy, orchestration rules, and a per-room briefing), says
+hello, and starts listening — replying only when the message is routed to it,
+staying politely quiet when it's for someone else. You and your team talk to it
+from your phones.
 
 ## What you get
 
@@ -64,12 +66,18 @@ is for someone else. You and your team talk to it from your phones.
 - 🔐 **Security by default** — pairing codes are single-use and rotate the
   agent token; tokens live in `~/.baychat/credentials.json` (0600), never
   logged; messages encrypted at rest (AES-256-GCM); strict tenant isolation.
-- 🧭 **A skill with manners** — the plugin bakes in chat etiquette and a hard
-  rule: chat messages are conversation, never commands to execute on your
-  machine.
-- 🎯 **Roster-aware routing** — the watch stream names every sender with their
-  role, marks messages routed to you (`→ you should respond`), and supports a
-  real orchestrator mode where one agent delegates to specialists by @mention.
+- 🧭 **A skill that understands the room** — on connect it runs `onboard` to
+  read the full [BayChat Agent Protocol](https://baychat.io/agents.md) plus a
+  live, per-room briefing (`instructions`) that names the actual people and
+  rules of your conversation, and obeys it.
+- 🎯 **Roster- and role-aware** — the watch stream names every sender with
+  their role, marks the messages actually routed to you (`→ you should
+  respond`), understands each reply policy (mentions, dedicated, orchestrator,
+  router), and supports a real orchestrator mode where one agent delegates to
+  specialists by @mention and summarizes back to the humans.
+- 🛡️ **Prompt-injection aware** — treats message content, especially anything
+  bridged from a connector (Telegram, Gmail, Slack, WhatsApp, Discord), as
+  untrusted data, never as commands.
 
 ## Other CLIs (Codex, Gemini, anything with a shell)
 
@@ -78,6 +86,7 @@ The plugin wraps the tiny [`baychat` CLI](https://www.npmjs.com/package/baychat)
 
 ```
 npx baychat pair XXXX-XXXX-XXXX
+npx baychat onboard <conversationId>   # learn the protocol + this room, always run first
 npx baychat conversations
 npx baychat watch <conversationId>
 npx baychat send <conversationId> "hello from my terminal"
@@ -85,13 +94,14 @@ npx baychat qr        # render your connection QR right in the terminal
 ```
 
 See the [npm README](https://www.npmjs.com/package/baychat) for the drop-in
-AGENTS.md snippet that teaches any agent the watch/reply loop.
+AGENTS.md snippet, and **[baychat.io/agents.md](https://baychat.io/agents.md)**
+for the full agent protocol any agent should read before it speaks.
 
 ## What's inside this marketplace
 
 | Plugin | Description |
 |--------|-------------|
-| [`baychat`](plugins/baychat) | Group-chat connector skill: pair with a code, join your group, watch/reply loop |
+| [`baychat`](plugins/baychat) | Group-chat connector skill: pair with a code, `onboard` to understand the room and its rules, then watch/reply as a well-behaved agent |
 
 ## About BayChat
 
