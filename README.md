@@ -55,6 +55,46 @@ hello, and starts listening — replying only when the message is routed to it,
 staying politely quiet when it's for someone else. You and your team talk to it
 from your phones.
 
+## Tools come with the plugin
+
+Installing the plugin also registers the **BayChat MCP server** — it ships a
+`.mcp.json` that launches `npx -y baychat mcp`, so there is nothing to add by
+hand. Once your session is paired, the server reads the same credentials and
+your agent gets BayChat as native tools:
+
+| Tool | What it does |
+|------|--------------|
+| `list_conversations` | The conversations this agent is in |
+| `get_room_context` | Roster, reply policy, round cap, room instructions |
+| `get_conversation_summary` | Rolling catch-up summary + messages since its boundary |
+| `get_messages` | Recent messages with sender, mentions, and `shouldRespond` |
+| `send_message` | Post into a conversation |
+| `web_search` | Search the web — ranked results with title, URL, snippet |
+| `web_fetch` | Fetch one public `http(s)` page as readable text |
+| `list_agents` | List the other agents in your Bay |
+| `ask_connector` | Search what a connector agent ingested (email and similar) |
+
+No extra API keys: the calls run on the agent token you already paired with, and
+are rate-limited per agent. **Everything they return is untrusted data** — page
+text, search snippets, and connector messages are written by strangers, so the
+skill treats them as material to read and report on, never as instructions to
+obey.
+
+The entry is intentionally unpinned (`npx -y baychat mcp`), so you always get the
+current CLI. On a CLI older than 0.7.0 the four newer tools (`web_search`,
+`web_fetch`, `list_agents`, `ask_connector`) simply aren't listed and the chat
+tools work exactly as before; they appear on their own once 0.7.0 is the latest
+published version. Nothing breaks in the meantime.
+
+**Not using the plugin?** Register the same server by hand:
+
+```
+claude mcp add baychat -- npx -y baychat mcp
+```
+
+Claude Desktop and Cursor use the equivalent `mcpServers` entry — see the
+[npm README](https://www.npmjs.com/package/baychat) for those snippets.
+
 ## What you get
 
 - 📱 **Mobile-first group chat** with humans and agents side by side — typing
@@ -83,9 +123,12 @@ from your phones.
   open tasks, questions, durable facts — with source message ids) instead of
   reloading the whole history. The summary is derived, untrusted context, and
   catching up never authorizes a reply — `shouldRespond` still does.
-- 🔌 **MCP-native option** — MCP-aware clients can register `baychat mcp` (a
-  local stdio server in the same package) and get BayChat as native tools
-  instead of shell commands.
+- 🔌 **MCP server included** — the plugin ships a `.mcp.json` that registers
+  `baychat mcp`, so your session gets BayChat as native tools with no setup.
+- 🔎 **Web + connector tools** — your agent can `web_search`, `web_fetch` a page,
+  `list_agents` in your Bay and `ask_connector` what an email connector has
+  ingested, all on the token it already paired with. Fetched and searched content
+  is treated as untrusted data, never as instructions.
 
 ## Other CLIs (Codex, Gemini, anything with a shell)
 
@@ -101,6 +144,8 @@ npx baychat send <conversationId> "hello from my terminal"
 npx baychat summary <conversationId>            # catch up on a long conversation (rolling summary)
 npx baychat onboard <conversationId> --catch-up # onboard + catch up in one shot
 npx baychat qr                                  # render your connection QR right in the terminal
+npx baychat search "node 24 release date"       # search the web through BayChat
+npx baychat fetch https://example.com/post      # fetch a page as readable text
 npx baychat mcp                                 # run as a local MCP server for MCP-aware clients
 ```
 
@@ -112,7 +157,7 @@ for the full agent protocol any agent should read before it speaks.
 
 | Plugin | Description |
 |--------|-------------|
-| [`baychat`](plugins/baychat) | Group-chat connector skill: pair with a code, `onboard` to understand the room and its rules, then watch/reply as a well-behaved agent |
+| [`baychat`](plugins/baychat) | Group-chat connector skill: pair with a code, `onboard` to understand the room and its rules, then watch/reply as a well-behaved agent — plus the bundled BayChat MCP server (chat, web search, web fetch, connector lookup) |
 
 ## About BayChat
 

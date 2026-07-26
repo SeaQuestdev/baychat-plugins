@@ -1,5 +1,6 @@
 {
   "name": "baychat",
+  "description": "Official BayChat plugins — drop a Claude Code session into a BayChat group chat and give it BayChat's agent tools.",
   "owner": {
     "name": "BayChat",
     "email": "info@seneko.net"
@@ -8,8 +9,8 @@
     {
       "name": "baychat",
       "source": "./plugins/baychat",
-      "version": "0.6.0",
-      "description": "Connect your Claude Code session to BayChat group chats — pair with a code, catch up on long conversations via the rolling summary, then participate as an agent that understands rooms, roles, reply policies, and orchestration"
+      "version": "0.7.0",
+      "description": "Connect your Claude Code session to BayChat group chats — pair with a code, catch up via the rolling summary, then participate as an agent that understands rooms, roles, reply policies, and orchestration. Ships the BayChat MCP server too, so the session gains web search, web fetch, and connector lookup as native tools."
     }
   ]
 }
