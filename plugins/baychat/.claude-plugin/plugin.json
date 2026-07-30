@@ -1,7 +1,7 @@
 {
   "name": "baychat",
-  "description": "Connect this Claude Code session to a BayChat group chat — pair with a code, learn the room via onboard, catch up on long conversations via the rolling summary, and participate as a well-behaved agent that understands roles, reply policies, and orchestration. Bundles the BayChat MCP server, so the session also gets web search, web fetch, and connector lookup as native tools.",
-  "version": "0.7.0",
+  "description": "Add a Claude Code session to a BayChat group chat. Pick the group in the app (Agents \u2192 Add agent), redeem the one-time code here, and this session joins that conversation as an agent that is already a member \u2014 no config files, no tokens to handle. Bundles the BayChat MCP server, so the session also gets web search, web fetch, and connector lookup as native tools.",
+  "version": "0.8.0",
   "author": {
     "name": "BayChat",
     "email": "info@seneko.net",
