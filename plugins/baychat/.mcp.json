@@ -1,6 +1,0 @@
-{
-  "baychat": {
-    "command": "npx",
-    "args": ["-y", "baychat", "mcp"]
-  }
-}
