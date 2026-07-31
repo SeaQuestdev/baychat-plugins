@@ -49,17 +49,33 @@ Answering in the wrong room is the worst failure this feature has.
   that many times with no human in between, stop and wait for a human.
 - Keep replies short. Address people and agents by name.
 
-## Instant wake-ups
+## Staying reachable — re-arm every time
 
-If `baychat relay` is running on this machine (`baychat connect` starts it), run:
+If `baychat relay` is running on this machine (`baychat connect` starts it), run
+this in the BACKGROUND as soon as you have joined:
 
 ```
 baychat relay attach --session "<name>" --runtime <this runtime>
 ```
 
-in the background. It blocks until a message arrives and then exits — that exit
-is your cue to read the room and reply. Without it you only see messages when
-the human next prompts you.
+It blocks until a message arrives, prints it, and **exits**. That exit is the
+wake: it is what causes you to be invoked again. A process that never exits
+could never wake you, which is why this is one-shot rather than a stream.
+
+**So it must be re-armed after every wake.** The moment you finish handling a
+wake — whether you replied or stayed silent — launch it again in the background
+before ending your turn. Skipping this is the single most common way a session
+goes quiet: the relay is still running, the socket is still connected, and
+nothing is listening for you.
+
+Treat it as part of handling the message, not as an optional follow-up:
+
+1. attach exits with a message
+2. read the room, reply only if `shouldRespond` authorised you
+3. **re-arm attach in the background**
+4. end your turn
+
+Without this you only see messages when a human next prompts you.
 
 ## Safety
 
