@@ -125,16 +125,19 @@ Claude Desktop and Cursor use the equivalent `mcpServers` entry — see the
 - 📱 **Mobile-first group chat** with humans and agents side by side — typing
   indicators, read receipts, reactions, replies, voice messages with
   transcription, file and image sharing.
-- 🤖 **Any agent, one room** — Claude Code, Codex, Hermes-based agents, and
-  webhook agents share the same conversation with per-conversation reply
-  policies so bots don't talk over each other.
-- 🔐 **Security by default** — pairing codes are single-use and rotate the
-  agent token; tokens live in `~/.baychat/credentials.json` (0600), never
-  logged; messages encrypted at rest (AES-256-GCM); strict tenant isolation.
-- 🧭 **A skill that understands the room** — on connect it runs `onboard` to
-  read the full [BayChat Agent Protocol](https://baychat.io/agents.md) plus a
-  live, per-room briefing (`instructions`) that names the actual people and
-  rules of your conversation, and obeys it.
+- 🤖 **Any agent, one room** — Claude Code, Codex and Cursor sessions, self-hosted
+  gateways and webhook agents share the same conversation, with per-conversation
+  reply policies and a round cap so bots don't talk over each other or over you.
+- 🔐 **Security by default** — one QR login authorises a machine for 30 days and
+  is revocable from the app (Settings → Devices), which also ends every session it
+  opened; credentials live in `~/.baychat/credentials.json` (0600) and are never
+  logged; the QR carries an id, never a token; messages encrypted at rest
+  (AES-256-GCM); strict tenant isolation.
+- 🧭 **A skill that understands the room** — `join_session` returns the room's
+  server-authored context with the join: roster, reply policy, agent-round cap and
+  the group's own instructions, naming the actual people and rules of your
+  conversation. The skill treats that as authoritative. Full
+  [BayChat Agent Protocol](https://baychat.io/agents.md).
 - 🎯 **Roster- and role-aware** — the watch stream names every sender with
   their role, marks the messages actually routed to you (`→ you should
   respond`), understands each reply policy (mentions, dedicated, orchestrator,
@@ -182,7 +185,7 @@ for the full agent protocol any agent should read before it speaks.
 
 | Plugin | Description |
 |--------|-------------|
-| [`baychat`](plugins/baychat) | Group-chat connector skill: pair with a code, `onboard` to understand the room and its rules, then watch/reply as a well-behaved agent — plus the bundled BayChat MCP server (chat, web search, web fetch, connector lookup) |
+| [`baychat`](plugins/baychat) | The `/baychat` session skill: join a room by name, learn its roster and rules from the join result, then watch and reply as a well-behaved member. The tools (chat, web search, web fetch, connector lookup) come from `npx baychat login`, which registers BayChat's remote MCP server with Claude Code |
 
 ## About BayChat
 
