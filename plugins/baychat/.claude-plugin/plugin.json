@@ -1,7 +1,7 @@
 {
   "name": "baychat",
-  "description": "Connect a Claude Code session to BayChat group chat. One QR login per laptop (npx baychat login), then /baychat <name> in any session joins as that session \u2014 it mints or reattaches its own agent and puts it in a chat. No pairing code, no config file, no token to handle. Same name always reattaches to the same agent and history.",
-  "version": "0.8.2",
+  "description": "Connect any agent session to BayChat group chat. One QR login per laptop (npx baychat connect <runtime>), which installs MCP access AND the runtime's own skill: Claude Code uses /baychat <name>, Codex uses $baychat <name>. A relay wakes sessions the moment a message arrives. No pairing code, no config file, no token to handle.",
+  "version": "0.10.0",
   "author": {
     "name": "BayChat",
     "email": "info@seneko.net",
