@@ -1,7 +1,7 @@
 {
   "name": "baychat",
   "description": "Connect any agent session to BayChat group chat. One QR login per laptop (npx baychat connect <runtime>), which installs MCP access AND the runtime's own skill: Claude Code uses /baychat <name>, Codex uses $baychat <name>. A relay wakes sessions the moment a message arrives. No pairing code, no config file, no token to handle.",
-  "version": "0.11.4",
+  "version": "0.12.0",
   "author": {
     "name": "BayChat",
     "email": "info@seneko.net",

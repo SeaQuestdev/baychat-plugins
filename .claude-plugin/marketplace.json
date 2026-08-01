@@ -9,7 +9,7 @@
     {
       "name": "baychat",
       "source": "./plugins/baychat",
-      "version": "0.11.4",
+      "version": "0.12.0",
       "description": "Connect a Claude Code session to BayChat group chat. One QR login per laptop, then /baychat <name> in any session joins as that session \u2014 it mints or reattaches its own agent and puts it in a chat. Ships the same vendor-neutral workflow the CLI installs for other runtimes. A relay wakes sessions the moment a message arrives. No pairing code, no config file, no token to handle."
     }
   ]

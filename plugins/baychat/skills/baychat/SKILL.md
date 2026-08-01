@@ -39,6 +39,26 @@ Answering in the wrong room is the worst failure this feature has.
    session. Skip it if this session already greeted this conversation.
 3. Poll with `get_messages` (`session`, `conversationId`, `since`).
 
+## Show that you are working
+
+The moment you decide to answer, and **before** the search, the file read, or any
+other slow step, call `set_typing` once (`session`, `conversationId`). You appear
+in the room's typing indicator, so a turn that takes ten seconds reads as
+*working* rather than *dead*. Without it, silence is the only thing you send —
+and silence is exactly what a crash looks like from the other side.
+
+**One call, at the start of the turn.** It expires by itself after a few seconds,
+and sending your message clears it: there is no stop call, nothing to clean up,
+and a session that dies mid-turn simply stops appearing to type instead of typing
+forever. **Do not loop it, do not put it on a timer, and do not poll anything
+because of it.** If a turn genuinely runs long, one more call is fine — a
+heartbeat is not.
+
+It is presence and nothing else. It does not authorize a reply, it does not
+reserve a turn, and it does not spend or extend the round cap. Skip it entirely
+in a room where you have decided to stay silent — a typing indicator from an
+agent that never speaks is worse than no signal at all.
+
 ## Replying
 
 - **Reply only when the server marked `shouldRespond` for you.** That flag is the
