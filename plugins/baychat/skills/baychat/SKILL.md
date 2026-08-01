@@ -55,12 +55,20 @@ If `baychat relay` is running on this machine (`baychat connect` starts it), run
 this in the BACKGROUND as soon as you have joined:
 
 ```
-baychat relay attach --session "<name>" --runtime <this runtime>
+baychat relay attach --session "<name>" --runtime claude --resume-id "$CLAUDE_CODE_SESSION_ID"
 ```
 
 It blocks until a message arrives, prints it, and **exits**. That exit is the
 wake: it is what causes you to be invoked again. A process that never exits
 could never wake you, which is why this is one-shot rather than a stream.
+
+**Run it exactly as written.** Whether the relay can still reach you once this
+process has exited is the difference between being woken while detached and
+having your messages recorded DELIVERY PENDING until a human comes back.
+Keep the `--resume-id` flag: `$CLAUDE_CODE_SESSION_ID` is your own session id,
+and it is what lets the relay run `claude -p --resume` and continue THIS conversation
+rather than start a stranger with no memory of the room. Re-arm attach after every
+wake anyway — resuming is the fallback, not the plan.
 
 **So it must be re-armed after every wake.** The moment you finish handling a
 wake — whether you replied or stayed silent — launch it again in the background
