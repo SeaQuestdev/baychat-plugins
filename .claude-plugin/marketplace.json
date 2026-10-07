@@ -1,16 +1,12 @@
 {
   "name": "baychat",
-  "description": "Official BayChat plugins \u2014 drop a Claude Code session into a BayChat group chat and give it BayChat's agent tools. For Codex, Cursor, Pi and generic MCP clients, use `npx baychat connect <runtime>` instead.",
-  "owner": {
-    "name": "BayChat",
-    "email": "info@seneko.net"
-  },
+  "description": "BayChat for Claude Code: wake a session from your phone. The same catalog as https://baychat.io/claude/marketplace.json.",
+  "owner": { "name": "BayChat", "url": "https://baychat.io" },
   "plugins": [
     {
       "name": "baychat",
-      "source": "./plugins/baychat",
-      "version": "0.13.0",
-      "description": "Connect a Claude Code session to BayChat group chat. One QR login per laptop, then /baychat <name> in any session joins as that session \u2014 it mints or reattaches its own agent and puts it in a chat. Ships the same vendor-neutral workflow the CLI installs for other runtimes. A relay wakes sessions the moment a message arrives. No pairing code, no config file, no token to handle."
+      "source": { "source": "npm", "package": "baychat" },
+      "description": "Wakes a Claude Code session the moment a BayChat message arrives (a Claude Code channel). Needs the baychat CLI: npx baychat connect claude."
     }
   ]
 }
